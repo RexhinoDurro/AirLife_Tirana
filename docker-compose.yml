@@ -1,0 +1,12 @@
+# Self-hosting: `docker compose up -d --build`. Nginx on the host proxies the domain -> 127.0.0.1:3005.
+# Optional .env next to this file: LEAD_WEBHOOK_URL=... (where the quote form sends requests).
+services:
+  web:
+    build:
+      context: .
+      args:
+        # TODO(client): confirm the domain. https://airlife.al is a placeholder.
+        NEXT_PUBLIC_SITE_URL: https://airlife.al
+    restart: unless-stopped
+    env_file: [{ path: .env, required: false }]
+    ports: ["127.0.0.1:3005:3000"]
